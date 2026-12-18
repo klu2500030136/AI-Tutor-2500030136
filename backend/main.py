@@ -8,7 +8,6 @@ klu = FastAPI(
     version="1.0.0"
 )
 
-
 @klu.get("/")
 def home():
     return {"message": "Welcome to AI Tutor Project"}
