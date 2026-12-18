@@ -24,4 +24,3 @@ print("no of tokens: ", len(token_ids[0]))
 print("tokens: ", tokens)
 print("token IDs: ", token_ids[0])
 print("attention mask: ", attention_mask[0])
-

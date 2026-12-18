@@ -17,8 +17,7 @@ print(__file__)
  
 with open(corpus_path, "r", encoding="utf-8") as file:
     words = file.read().lower().split()
- 
- 
+
 # Step 2: Calculate word frequencies
  
 word_frequency = Counter(words)
