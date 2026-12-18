@@ -15,7 +15,6 @@ text = input("Enter a sentence: ") or "I love Learning python"
 # Step 3: Generate SentencePiece tokens
 tokens = tokenizer.tokenize(text)
 
-
 # Step 4: Convert tokens into IDs
 token_ids = tokenizer.convert_tokens_to_ids(tokens)
 

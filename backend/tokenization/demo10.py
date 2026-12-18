@@ -21,7 +21,6 @@ print("========== WORD FREQUENCIES ==========")
 for word, frequency in word_frequency.items():
     print(word, ":", frequency)
 
-
 # Step 2: Calculate initial adjacent character pair frequencies
 
 pair_frequency = Counter()

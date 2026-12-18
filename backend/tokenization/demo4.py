@@ -9,4 +9,3 @@ print("Characters in the given word: ", characters)
 pairs = list(zip(characters,characters[1:]))
 
 print("Adjacent pairs of characters in the given word: ", pairs)
-

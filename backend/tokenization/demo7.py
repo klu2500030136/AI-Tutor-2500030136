@@ -6,3 +6,4 @@ print("Text:", text)
 print("Length:", len(text))
 characters = list(text)
 print("Characters in the given text:", characters)
+
