@@ -1,0 +1,71 @@
+from fastapi import APIRouter, Depends, HTTPException, status
+
+from app.core.security import get_current_admin, get_current_user
+from app.schemas.user_schema import (
+    InstructorCreateRequest,
+    UserRegisterRequest,
+    UserResponse,
+    UserUpdateRequest,
+    UserStatusRequest
+)
+from app.services import user_service
+
+router = APIRouter(prefix="/users")
+
+
+@router.post(
+    "/instructors",
+    response_model=UserResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Create instructor account (admin)",
+    description="Creates an active instructor account. Admin access is required. ",
+        tags=["Admin - User Management"])
+def create_instructor(
+    user_data: InstructorCreateRequest,
+    _admin=Depends(get_current_admin),
+):
+    try:
+        return user_service.create_instructor(user_data)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+
+
+
+@router.post(
+    "/learners",
+    response_model=UserResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Create learner account (admin)",
+    description="Creates an active learner account. Admin access is required.",
+    tags=["Admin - User Management"],
+)
+def create_learner(user_data: UserRegisterRequest, _admin=Depends(get_current_admin)):
+    try:
+        return user_service.create_learner(user_data)
+    except ValueError as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+
+@router.get("/me", response_model=UserResponse, summary="Get current user", description="Returns the profile associated with the supplied Bearer access token.",
+    tags=["Shared - Account"])
+def get_my_profile(current_user=Depends(get_current_user)):
+    return user_service.get_user(str(current_user["_id"]))
+
+
+@router.get("/", response_model=list[UserResponse], summary="List users (admin)", description="Returns the registered users. Admin access is required.",
+    tags=["Admin - User Management"])
+def list_users(_admin=Depends(get_current_admin)):
+    return user_service.list_users()
+
+
+@router.get("/{user_id}", response_model=UserResponse, summary="Get user (admin)", description="Provide the MongoDB user ID to retrieve that user's profile. Admin access is required.",
+    tags=["Admin - User Management"])
+def get_user(user_id: str, _admin=Depends(get_current_admin)):
+    try:
+        return user_service.get_user(user_id)
+    except ValueError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+
+
+
+
+
